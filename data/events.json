@@ -1,0 +1,261 @@
+[
+  {
+    "id": "paris-midnight-blues-2026",
+    "title": "Paris Midnight Blues 2026",
+    "date": "2026-05-15",
+    "dateLabel": "2026",
+    "place": "Paris",
+    "text": {
+      "fr": "Le trio au Paris Midnight Blues 2026, en images.",
+      "en": "The trio at Paris Midnight Blues 2026, in pictures."
+    },
+    "media": [
+      {
+        "type": "image",
+        "src": "media/photos/pmb26-scene.jpg",
+        "thumb": "media/photos/thumbs/pmb26-scene.jpg",
+        "w": 1800,
+        "h": 1200,
+        "alt": {
+          "fr": "Le trio sur scène, lumière rouge",
+          "en": "The trio on stage under red light"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/pmb26-trio.jpg",
+        "thumb": "media/photos/thumbs/pmb26-trio.jpg",
+        "w": 1350,
+        "h": 1800,
+        "alt": {
+          "fr": "Le trio en plein morceau",
+          "en": "The trio mid-song"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/pmb26-juliette-micro.jpg",
+        "thumb": "media/photos/thumbs/pmb26-juliette-micro.jpg",
+        "w": 1200,
+        "h": 1800,
+        "alt": {
+          "fr": "Juliette Chevalier au micro",
+          "en": "Juliette Chevalier at the microphone"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/pmb26-arnaud-guitare.jpg",
+        "thumb": "media/photos/thumbs/pmb26-arnaud-guitare.jpg",
+        "w": 1200,
+        "h": 1800,
+        "alt": {
+          "fr": "Arnaud Lacarte à la guitare",
+          "en": "Arnaud Lacarte on guitar"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/pmb26-hugues.jpg",
+        "thumb": "media/photos/thumbs/pmb26-hugues.jpg",
+        "w": 1200,
+        "h": 1800,
+        "alt": {
+          "fr": "Hugues Lasserre à la contrebasse",
+          "en": "Hugues Lasserre on double bass"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/pmb26-juliette-chant.jpg",
+        "thumb": "media/photos/thumbs/pmb26-juliette-chant.jpg",
+        "w": 1200,
+        "h": 1800,
+        "alt": {
+          "fr": "Juliette Chevalier chante, les yeux fermés",
+          "en": "Juliette Chevalier singing, eyes closed"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/pmb26-contrebasse-couleur.jpg",
+        "thumb": "media/photos/thumbs/pmb26-contrebasse-couleur.jpg",
+        "w": 1200,
+        "h": 1800,
+        "alt": {
+          "fr": "Hugues Lasserre à la contrebasse, lumière rouge",
+          "en": "Hugues Lasserre on double bass under red light"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/pmb26-arnaud-assis.jpg",
+        "thumb": "media/photos/thumbs/pmb26-arnaud-assis.jpg",
+        "w": 1200,
+        "h": 1800,
+        "alt": {
+          "fr": "Arnaud Lacarte, guitare, assis",
+          "en": "Arnaud Lacarte seated with his guitar"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/pmb26-juliette-hugues.jpg",
+        "thumb": "media/photos/thumbs/pmb26-juliette-hugues.jpg",
+        "w": 1200,
+        "h": 1800,
+        "alt": {
+          "fr": "Juliette Chevalier et Hugues Lasserre",
+          "en": "Juliette Chevalier and Hugues Lasserre"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/pmb26-guitare-nb.jpg",
+        "thumb": "media/photos/thumbs/pmb26-guitare-nb.jpg",
+        "w": 1200,
+        "h": 1800,
+        "alt": {
+          "fr": "Arnaud Lacarte à la guitare, noir et blanc",
+          "en": "Arnaud Lacarte on guitar, black and white"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/pmb26-trio-portrait.jpg",
+        "thumb": "media/photos/thumbs/pmb26-trio-portrait.jpg",
+        "w": 1200,
+        "h": 1800,
+        "alt": {
+          "fr": "Portrait du trio en extérieur",
+          "en": "Portrait of the trio outdoors"
+        }
+      }
+    ]
+  },
+  {
+    "id": "breizh-blues-invasion-2026",
+    "title": "Breizh Blues Invasion 2026",
+    "date": "2026-01-31",
+    "dateLabel": "2026",
+    "place": "Rennes",
+    "text": {
+      "fr": "Le trio au Breizh Blues Invasion 2026, en images.",
+      "en": "The trio at Breizh Blues Invasion 2026, in pictures."
+    },
+    "media": [
+      {
+        "type": "image",
+        "src": "media/photos/bbi26-scene-2.jpg",
+        "thumb": "media/photos/thumbs/bbi26-scene-2.jpg",
+        "w": 1800,
+        "h": 1313,
+        "alt": {
+          "fr": "Le trio sur scène devant les danseurs",
+          "en": "The trio on stage in front of the dancers"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/bbi26-scene-1.jpg",
+        "thumb": "media/photos/thumbs/bbi26-scene-1.jpg",
+        "w": 1800,
+        "h": 1458,
+        "alt": {
+          "fr": "Le trio sur scène",
+          "en": "The trio on stage"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/bbi26-scene-3.jpg",
+        "thumb": "media/photos/thumbs/bbi26-scene-3.jpg",
+        "w": 1800,
+        "h": 1297,
+        "alt": {
+          "fr": "Le trio sur scène, vue de la salle",
+          "en": "The trio on stage, seen from the floor"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/bbi26-scene-4.jpg",
+        "thumb": "media/photos/thumbs/bbi26-scene-4.jpg",
+        "w": 1428,
+        "h": 1800,
+        "alt": {
+          "fr": "Le trio sur scène, vue lointaine",
+          "en": "The trio on stage, wide view"
+        }
+      }
+    ]
+  },
+  {
+    "id": "breizh-blues-invasion-2025",
+    "title": "Breizh Blues Invasion 2025",
+    "date": "2025-01-31",
+    "dateLabel": "2025",
+    "place": "Rennes",
+    "text": {
+      "fr": "Le trio au Breizh Blues Invasion 2025, en images.",
+      "en": "The trio at Breizh Blues Invasion 2025, in pictures."
+    },
+    "media": [
+      {
+        "type": "image",
+        "src": "media/photos/bbi25-trio.jpg",
+        "thumb": "media/photos/thumbs/bbi25-trio.jpg",
+        "w": 1800,
+        "h": 1156,
+        "alt": {
+          "fr": "Le trio sur scène, Juliette Chevalier au chant",
+          "en": "The trio on stage, Juliette Chevalier singing"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/bbi25-contrebasse.jpg",
+        "thumb": "media/photos/thumbs/bbi25-contrebasse.jpg",
+        "w": 1250,
+        "h": 1800,
+        "alt": {
+          "fr": "Hugues Lasserre à la contrebasse",
+          "en": "Hugues Lasserre on double bass"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/bbi25-scene.jpg",
+        "thumb": "media/photos/thumbs/bbi25-scene.jpg",
+        "w": 1800,
+        "h": 1130,
+        "alt": {
+          "fr": "Le trio sur scène sous une guirlande lumineuse",
+          "en": "The trio on stage under string lights"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/bbi25-hugues.jpg",
+        "thumb": "media/photos/thumbs/bbi25-hugues.jpg",
+        "w": 1236,
+        "h": 1800,
+        "alt": {
+          "fr": "Hugues Lasserre, contrebasse, lumière chaude",
+          "en": "Hugues Lasserre on double bass in warm light"
+        }
+      },
+      {
+        "type": "image",
+        "src": "media/photos/affiche-breizh-blues-invasion.jpg",
+        "thumb": "media/photos/thumbs/affiche-breizh-blues-invasion.jpg",
+        "w": 1800,
+        "h": 1009,
+        "alt": {
+          "fr": "Affiche du Breizh Blues Invasion, dixième anniversaire",
+          "en": "Breizh Blues Invasion poster, tenth anniversary"
+        }
+      }
+    ]
+  }
+]

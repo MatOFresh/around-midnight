@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable · Around Midnight</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family: "Bodoni Moda"; font-weight: 400 900; font-display: swap; src: url("/around-midnight/assets/fonts/bodoni-moda-latin.woff2") format("woff2"), url("assets/fonts/bodoni-moda-latin.woff2") format("woff2"); }
+  html { height: 100%; }
+  body { margin: 0; min-height: 100%; display: grid; place-items: center; padding: 2rem; box-sizing: border-box;
+    background: oklch(0.255 0.092 266); color: oklch(0.94 0.014 258); font: 400 1.1rem/1.5 "Century Gothic", "Avenir Next", system-ui, sans-serif; text-align: center; }
+  h1 { margin: 0 0 1rem; font: 800 clamp(2.6rem, 9vw, 5rem)/0.95 "Bodoni Moda", Didot, "Times New Roman", serif; letter-spacing: -0.03em; }
+  p { margin: 0 auto; max-width: 34ch; color: oklch(0.8 0.04 260); }
+  a { display: inline-block; margin-top: 2rem; padding: 1rem 1.5rem; background: oklch(0.94 0.014 258); color: oklch(0.24 0.09 266);
+    font-weight: 600; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; }
+  a:hover { background: #fff; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  ::selection { background: oklch(0.455 0.172 27); color: #fff; }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Cette page n’est pas au programme</h1>
+    <p>L’adresse a changé, ou la page n’existe plus. This page does not exist.</p>
+    <a id="home" href="/">Retour au site · Back to the site</a>
+  </main>
+  <script>
+    // Le site peut vivre à la racine d'un domaine ou dans un sous-dossier (GitHub Pages) : on retrouve son point d'entrée.
+    var first = location.pathname.split('/')[1] || '';
+    document.getElementById('home').href = /\.github\.io$/.test(location.hostname) && first ? '/' + first + '/' : '/';
+  </script>
+</body>
+</html>

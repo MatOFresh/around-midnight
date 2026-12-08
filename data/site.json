@@ -1,0 +1,32 @@
+{
+  "news": {
+    "fr": {
+      "title": "Prochain rendez-vous à ne pas manquer",
+      "body": "Retrouvez-nous le 31 décembre 2026 à Vaunaveys-la-Rochette (Drôme) pour le New Year's Blues Dance Weekend.\n\nNous préparons également un nouveau répertoire et quelques belles surprises à découvrir en 2027."
+    },
+    "en": {
+      "title": "Save the date",
+      "body": "Join us on 31 December 2026 in Vaunaveys-la-Rochette (Drôme) for the New Year's Blues Dance Weekend.\n\nWe're also working on a fresh repertoire, with some exciting surprises in store for 2027."
+    }
+  },
+  "contact": {
+    "email": "",
+    "instagram": "https://www.instagram.com/around.midnight.band/",
+    "facebook": "https://www.facebook.com/profile.php?id=61595792473527"
+  },
+  "videos": [
+    { "id": "us5AlkzWWXM", "title": "Bad Spell", "by": "Larkin Poe" },
+    { "id": "XCGN0THVfCY", "title": "Devil That I Know", "by": "Jacob Banks" },
+    { "id": "SJvCj6vMY5E", "title": "Misty", "by": "" },
+    { "id": "flbVSP-csX8", "title": "Stronger Than Me", "by": "" },
+    { "id": "YDp8nx_DIpI", "title": "Easy", "by": "The Commodores" },
+    { "id": "Rvmab45fgeg", "title": "Life on Mars", "by": "" },
+    { "id": "Mn6HL3cAN1s", "title": "Blues in the Night", "by": "" }
+  ],
+  "gallery": [
+    { "src": "media/photos/trio-escalier.jpg", "thumb": "media/photos/thumbs/trio-escalier.jpg", "w": 1202, "h": 1800, "alt": { "fr": "Le trio posant dans un escalier, sol en damier", "en": "The trio posing on a staircase with a chequered floor" } },
+    { "src": "media/photos/juliette-chevalier-salon.jpg", "thumb": "media/photos/thumbs/juliette-chevalier-salon.jpg", "w": 1800, "h": 1202, "alt": { "fr": "Juliette Chevalier debout dans un salon", "en": "Juliette Chevalier standing in a lounge" } },
+    { "src": "media/photos/le-mem-rennes-2026.jpg", "thumb": "media/photos/thumbs/le-mem-rennes-2026.jpg", "w": 1800, "h": 1013, "alt": { "fr": "Le trio sur scène au Mem, Rennes, 2026", "en": "The trio on stage at Le Mem, Rennes, 2026" } },
+    { "src": "media/photos/affiche-blues-corner.jpg", "thumb": "media/photos/thumbs/affiche-blues-corner.jpg", "w": 1800, "h": 658, "alt": { "fr": "Affiche du festival Blues Corner, Rennes", "en": "Blues Corner festival poster, Rennes" } }
+  ]
+}

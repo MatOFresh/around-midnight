@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace webmaster · Around Midnight</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#151c4d">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="top-name" href="../">Around Midnight</a>
+  <span class="top-where">Espace webmaster</span>
+  <div class="top-tools" id="topTools" hidden>
+    <a href="../" target="_blank" rel="noopener">Voir le site</a>
+    <button type="button" id="logout">Se déconnecter</button>
+  </div>
+</header>
+
+<main>
+
+<p class="wait" id="viewWait">Ouverture de l’espace webmaster…</p>
+
+<!-- ───── Connexion ───── -->
+<section class="door" id="viewLogin" hidden>
+  <h1>Connexion</h1>
+  <form id="loginForm" novalidate>
+    <label for="loginUser">Identifiant</label>
+    <input id="loginUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="loginPass">Mot de passe</label>
+    <input id="loginPass" name="password" type="password" autocomplete="current-password" required>
+    <p class="err" id="loginErr" role="alert" hidden></p>
+    <button class="go" type="submit">Se connecter</button>
+  </form>
+  <p class="aside"><button type="button" class="link" id="toSetup">Mot de passe oublié, ou première mise en service</button></p>
+</section>
+
+<!-- ───── Mise en service ───── -->
+<section class="door door-wide" id="viewSetup" hidden>
+  <h1>Mise en service</h1>
+  <p class="intro">À faire une seule fois. Vous choisissez l’identifiant et le mot de passe du webmaster, et vous donnez au site l’autorisation de publier, grâce à une clé créée sur GitHub.</p>
+
+  <details class="help">
+    <summary>Comment créer la clé GitHub (5 minutes)</summary>
+    <ol>
+      <li>Connectez-vous à GitHub avec le compte propriétaire du site, puis ouvrez <a id="tokenLink" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la page de création d’une clé</a>.</li>
+      <li><b>Token name</b> : écrivez « Site Around Midnight ».</li>
+      <li><b>Expiration</b> : choisissez la durée la plus longue proposée. Le jour où la clé expire, il suffit de refaire cette mise en service.</li>
+      <li><b>Repository access</b> : cochez « Only select repositories », puis choisissez <b id="repoName">around-midnight</b>.</li>
+      <li><b>Permissions</b>, « Repository permissions », ligne <b>Contents</b> : choisissez « Read and write ».</li>
+      <li>Cliquez sur « Generate token », copiez la clé (elle commence par <code>github_pat_</code>) et collez-la ci-dessous.</li>
+    </ol>
+  </details>
+
+  <form id="setupForm" novalidate>
+    <label for="setupUser">Identifiant du webmaster</label>
+    <input id="setupUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="setupPass">Mot de passe <span class="hint">12 caractères au moins</span></label>
+    <input id="setupPass" name="new-password" type="password" autocomplete="new-password" required>
+    <label for="setupPass2">Mot de passe, une seconde fois</label>
+    <input id="setupPass2" name="new-password-2" type="password" autocomplete="new-password" required>
+    <label for="setupToken">Clé GitHub</label>
+    <input id="setupToken" name="token" type="password" autocomplete="off" spellcheck="false" required>
+    <p class="err" id="setupErr" role="alert" hidden></p>
+    <button class="go" type="submit" id="setupGo">Enregistrer et ouvrir l’espace</button>
+  </form>
+  <p class="aside"><button type="button" class="link" id="toLogin" hidden>Retour à la connexion</button></p>
+</section>
+
+<!-- ───── Espace de travail ───── -->
+<div class="app" id="viewApp" hidden>
+  <nav class="tabs" role="tablist" aria-label="Rubriques">
+    <button type="button" role="tab" id="tab-nights" aria-controls="panel-nights" aria-selected="true">Soirées</button>
+    <button type="button" role="tab" id="tab-shows" aria-controls="panel-shows" aria-selected="false">Dates</button>
+    <button type="button" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false">Actualité</button>
+    <button type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false">Réglages</button>
+  </nav>
+
+  <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+  <!-- Soirées -->
+  <section class="panel" id="panel-nights" role="tabpanel" aria-labelledby="tab-nights">
+    <div id="nightsList">
+      <div class="panel-head">
+        <h1>Soirées</h1>
+        <button type="button" class="go" id="newNight">Nouvelle soirée</button>
+      </div>
+      <p class="intro">Chaque soirée apparaît sur le site avec ses photos et ses vidéos, et défile toute seule quand un visiteur l’ouvre.</p>
+      <ul class="rows" id="nightRows"></ul>
+    </div>
+
+    <form id="nightForm" hidden novalidate>
+      <div class="panel-head">
+        <h1 id="nightFormTitle">Nouvelle soirée</h1>
+        <button type="button" class="quiet" id="nightBack">Revenir à la liste</button>
+      </div>
+
+      <div class="grid2">
+        <div class="field wide">
+          <label for="nTitle">Nom de la soirée</label>
+          <input id="nTitle" required placeholder="Caen ça Swing 2027">
+        </div>
+        <div class="field">
+          <label for="nDate">Date</label>
+          <input id="nDate" type="date" required>
+        </div>
+        <div class="field">
+          <label for="nPlace">Lieu</label>
+          <input id="nPlace" placeholder="Caen">
+        </div>
+        <div class="field wide">
+          <label for="nText">Présentation <span class="hint">quelques phrases, en français</span></label>
+          <textarea id="nText" rows="4"></textarea>
+        </div>
+        <div class="field wide">
+          <label for="nTextEn">Présentation en anglais <span class="hint">facultatif</span></label>
+          <textarea id="nTextEn" rows="3"></textarea>
+        </div>
+      </div>
+
+      <h2>Photos et vidéos</h2>
+      <label class="drop" id="drop" for="nFiles">
+        <input id="nFiles" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple class="sr">
+        <span class="drop-main">Déposez vos photos et vidéos ici, ou touchez pour les choisir</span>
+        <span class="drop-sub">Les photos sont allégées automatiquement. Vidéos jusqu’à 45 Mo, au-delà collez un lien YouTube.</span>
+      </label>
+      <div class="yt">
+        <label for="nYt">Lien d’une vidéo YouTube</label>
+        <div class="yt-row">
+          <input id="nYt" inputmode="url" placeholder="https://youtu.be/…">
+          <button type="button" class="quiet" id="nYtAdd">Ajouter la vidéo</button>
+        </div>
+      </div>
+      <p class="err" id="nMediaErr" role="alert" hidden></p>
+      <ul class="tiles" id="nTiles"></ul>
+      <p class="empty" id="nTilesEmpty">Aucune photo pour l’instant.</p>
+
+      <p class="err" id="nErr" role="alert" hidden></p>
+      <div class="actions">
+        <button type="submit" class="go" id="nSave">Publier la soirée</button>
+        <button type="button" class="danger" id="nDelete" hidden>Supprimer la soirée</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Dates -->
+  <section class="panel" id="panel-shows" role="tabpanel" aria-labelledby="tab-shows" hidden>
+    <div class="panel-head">
+      <h1>Dates</h1>
+      <button type="button" class="quiet" id="addShow">Ajouter une date</button>
+    </div>
+    <p class="intro">Les dates passées se rangent toutes seules sous « Dates passées » sur le site.</p>
+    <form id="showsForm" novalidate>
+      <ul class="showrows" id="showRows"></ul>
+      <p class="err" id="showsErr" role="alert" hidden></p>
+      <div class="actions"><button type="submit" class="go">Publier les dates</button></div>
+    </form>
+  </section>
+
+  <!-- Actualité -->
+  <section class="panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
+    <div class="panel-head"><h1>Actualité</h1></div>
+    <p class="intro">Le petit texte affiché à côté des dates.</p>
+    <form id="newsForm" novalidate>
+      <div class="grid2">
+        <div class="field wide"><label for="newsTitleFr">Titre</label><input id="newsTitleFr"></div>
+        <div class="field wide"><label for="newsBodyFr">Texte <span class="hint">laissez une ligne vide entre deux paragraphes</span></label><textarea id="newsBodyFr" rows="5"></textarea></div>
+        <div class="field wide"><label for="newsTitleEn">Titre en anglais</label><input id="newsTitleEn"></div>
+        <div class="field wide"><label for="newsBodyEn">Texte en anglais</label><textarea id="newsBodyEn" rows="5"></textarea></div>
+      </div>
+      <p class="err" id="newsErr" role="alert" hidden></p>
+      <div class="actions"><button type="submit" class="go">Publier l’actualité</button></div>
+    </form>
+  </section>
+
+  <!-- Réglages -->
+  <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+    <div class="panel-head"><h1>Réglages</h1></div>
+    <form id="mailForm" novalidate>
+      <h2>Adresse de contact</h2>
+      <p class="intro">Si vous indiquez une adresse, un bouton « Écrire un e-mail » s’ajoute à la rubrique Contact du site. L’adresse sera visible de tous.</p>
+      <div class="field"><label for="mail">Adresse e-mail du groupe</label><input id="mail" type="email" autocomplete="off" placeholder="contact@exemple.fr"></div>
+      <p class="err" id="mailErr" role="alert" hidden></p>
+      <div class="actions"><button type="submit" class="go">Enregistrer l’adresse</button></div>
+    </form>
+    <form id="passForm" novalidate>
+      <h2>Changer l’identifiant ou le mot de passe</h2>
+      <div class="grid2">
+        <div class="field wide"><label for="pUser">Identifiant</label><input id="pUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+        <div class="field"><label for="pNew">Nouveau mot de passe <span class="hint">12 caractères au moins</span></label><input id="pNew" type="password" autocomplete="new-password" required></div>
+        <div class="field"><label for="pNew2">Une seconde fois</label><input id="pNew2" type="password" autocomplete="new-password" required></div>
+      </div>
+      <p class="err" id="passErr" role="alert" hidden></p>
+      <div class="actions"><button type="submit" class="go">Changer le mot de passe</button></div>
+    </form>
+  </section>
+</div>
+
+</main>
+
+<div class="busy" id="busy" hidden>
+  <div class="busy-box" role="alertdialog" aria-modal="true" aria-labelledby="busyText">
+    <p id="busyText">Publication en cours…</p>
+    <div class="meter"><i id="busyBar"></i></div>
+    <p class="busy-sub">Gardez cette page ouverte jusqu’à la fin.</p>
+  </div>
+</div>
+
+<script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>

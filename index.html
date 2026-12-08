@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Around Midnight · Trio blues</title>
+<meta name="description" content="Around Midnight, trio blues : Juliette Chevalier (voix), Arnaud Lacarte (guitare), Hugues Lasserre (contrebasse). Dates, vidéos, photos et contact.">
+<!-- Site en cours de validation par le groupe : retirer la ligne suivante pour autoriser Google à le référencer. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151c4d">
+<meta property="og:title" content="Around Midnight · Trio blues">
+<meta property="og:description" content="Voix, guitare, contrebasse. Un trio blues sur la scène de danse.">
+<meta property="og:image" content="media/photos/trio-escalier.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  // Langue : choix mémorisé, sinon langue du navigateur. Fait avant l'affichage pour éviter tout clignotement.
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('am-lang'); } catch (e) {}
+    if (l !== 'fr' && l !== 'en') l = (navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+    document.documentElement.lang = l;
+    document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#trio"><span data-l="fr">Aller au contenu</span><span data-l="en">Skip to content</span></a>
+
+<header class="bar" id="bar">
+  <a class="bar-name" href="#accueil">Around Midnight</a>
+  <nav class="bar-nav" aria-label="Programme">
+    <a href="#trio"><span data-l="fr">Le trio</span><span data-l="en">The trio</span></a>
+    <a href="#dates">Dates</a>
+    <a href="#videos"><span data-l="fr">Vidéos</span><span data-l="en">Videos</span></a>
+    <a href="#soirees"><span data-l="fr">Soirées</span><span data-l="en">Nights</span></a>
+    <a href="#photos">Photos</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="bar-tools">
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="bar-ig" href="https://www.instagram.com/around.midnight.band/" target="_blank" rel="noopener" aria-label="Instagram @around.midnight.band">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.6" class="dot"/></svg>
+    </a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+      Menu
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <ol class="menu-list">
+    <li><a href="#trio"><span data-l="fr">Le trio</span><span data-l="en">The trio</span></a></li>
+    <li><a href="#dates">Dates</a></li>
+    <li><a href="#videos"><span data-l="fr">Vidéos</span><span data-l="en">Videos</span></a></li>
+    <li><a href="#soirees"><span data-l="fr">Soirées</span><span data-l="en">Nights</span></a></li>
+    <li><a href="#photos">Photos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+  <a class="menu-ig" href="https://www.instagram.com/around.midnight.band/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.6" class="dot"/></svg>
+    Instagram
+  </a>
+</div>
+
+<main>
+
+<!-- ───────── Couverture ───────── -->
+<section class="cover" id="accueil">
+  <!-- « Minuit sonne » : la salle rouge qui s'ouvre depuis le cadran (assets/js/minuit.js) -->
+  <div class="cover-room" id="room" aria-hidden="true"></div>
+  <div class="cover-frame" aria-hidden="true"></div>
+  <div class="cover-text">
+    <h1 class="title"><span class="title-line"><span>Around</span></span> <span class="title-line"><span>Midnight</span></span></h1>
+    <p class="tagline">
+      <span data-l="fr">Trio blues. Voix, guitare, contrebasse, pour les pistes de danse.</span>
+      <span data-l="en">Blues trio. Vocals, guitar, double bass, for the dance floor.</span>
+    </p>
+
+    <div class="rdv">
+      <button type="button" class="dial" id="dial" aria-pressed="false" aria-describedby="minuitHint">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <path class="dial-ring" pathLength="1" d="M54 8.5C78 9 92.5 27 92 50.5 91.5 74 73 92 49.5 91.5 26 91 8 73.5 8.5 49.5 9 27 26 9.5 47 8c6-.4 13 .6 19 3"/>
+          <g class="dial-ticks" id="dialTicks"></g>
+          <line class="dial-hand dial-h" id="dialH" x1="50" y1="54" x2="50" y2="28"/>
+          <line class="dial-hand dial-m" id="dialM" x1="50" y1="56" x2="50" y2="16"/>
+          <line class="dial-hand dial-s" id="dialS" x1="50" y1="59" x2="50" y2="14"/>
+          <circle class="dial-pin" cx="50" cy="50" r="2.4"/>
+        </svg>
+        <span class="sr"><span data-l="fr">Avancer l’horloge jusqu’à minuit</span><span data-l="en">Wind the clock forward to midnight</span></span>
+      </button>
+
+      <a class="next" id="next" data-date="2026-12-31" href="https://nouvelanbluesfusion20262027.vercel.app" target="_blank" rel="noopener">
+        <span class="next-label"><span data-l="fr">Prochain rendez-vous</span><span data-l="en">Next date</span></span>
+        <span class="next-date"><span id="nextDate">31 décembre 2026</span>
+          <svg class="pencil pencil-ring" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 44C30 20 92 7 160 8c70 1 128 13 126 36-2 22-66 30-138 29C82 72 22 66 18 44 15 28 46 14 96 10"/></svg>
+        </span>
+        <span class="next-place" id="nextPlace">New Year's Blues Dance Weekend · Vaunaveys-la-Rochette (Drôme)</span>
+      </a>
+
+      <p class="minuit" id="minuit" hidden>
+        <span class="minuit-lead" id="minuitLead"></span>
+        <span class="minuit-count" id="minuitCount"></span>
+        <span class="minuit-hint" id="minuitHint"></span>
+      </p>
+    </div>
+
+    <div class="cover-actions">
+      <a class="btn btn-plate" href="#contact"><span data-l="fr">Inviter le trio</span><span data-l="en">Book the trio</span></a>
+      <a class="btn btn-line" href="#videos">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+        <span data-l="fr">Écouter</span><span data-l="en">Listen</span>
+      </a>
+    </div>
+  </div>
+
+  <figure class="cover-photo">
+    <img src="media/photos/trio-escalier.jpg" width="1202" height="1800" fetchpriority="high"
+         alt="Hugues Lasserre, Arnaud Lacarte et Juliette Chevalier posent dans un escalier, sol en damier noir et blanc.">
+  </figure>
+</section>
+
+<!-- ───────── Le trio ───────── -->
+<section class="trio" id="trio">
+  <div class="trio-text">
+    <h2><span data-l="fr">Le trio</span><span data-l="en">The trio</span></h2>
+    <div data-l="fr" lang="fr">
+      <p class="lead">Présent sur la scène de danse blues depuis quelques années avec un répertoire varié mêlant Fusion, Chicago Blues, Delta et bien d’autres, le groupe tisse un univers à la fois énergique et envoûtant.</p>
+      <p>La voix intense et expressive de Juliette Chevalier, portée par le jeu d’Arnaud Lacarte à la guitare et les lignes d’Hugues Lasserre à la contrebasse, crée une ambiance unique. Entre intensité et émotion, laissez-vous emporter par la profondeur d’une musique vivante.</p>
+    </div>
+    <div data-l="en" lang="en">
+      <p class="lead">Performing on the blues dance scene for several years, Around Midnight brings together a diverse repertoire blending Fusion, Chicago Blues, Delta Blues and beyond, creating a sound that is both vibrant and captivating.</p>
+      <p>Juliette Chevalier’s powerful, expressive vocals blend with Arnaud Lacarte’s guitar and Hugues Lasserre’s double bass to create a truly unique atmosphere. Rich in both energy and emotion, their music invites you to lose yourself in the magic of live blues.</p>
+    </div>
+  </div>
+
+  <ul class="players">
+    <li class="player">
+      <img src="media/photos/thumbs/pmb26-juliette-micro.jpg" width="720" height="1080" loading="lazy" alt="Juliette Chevalier au micro">
+      <p class="player-name">Juliette Chevalier</p>
+      <p class="player-role"><span data-l="fr">Voix</span><span data-l="en">Vocals</span></p>
+    </li>
+    <li class="player">
+      <img src="media/photos/thumbs/pmb26-arnaud-guitare.jpg" width="720" height="1080" loading="lazy" alt="Arnaud Lacarte à la guitare">
+      <p class="player-name">Arnaud Lacarte</p>
+      <p class="player-role"><span data-l="fr">Guitare</span><span data-l="en">Guitar</span></p>
+    </li>
+    <li class="player">
+      <img src="media/photos/thumbs/hugues-lasserre-contrebasse.jpg" width="720" height="1080" loading="lazy" alt="Hugues Lasserre à la contrebasse">
+      <p class="player-name">Hugues Lasserre</p>
+      <p class="player-role"><span data-l="fr">Contrebasse</span><span data-l="en">Double bass</span></p>
+    </li>
+  </ul>
+</section>
+
+<!-- ───────── Dates : la page intérieure du carnet ───────── -->
+<section class="programme" id="dates">
+  <div class="programme-head">
+    <h2>Dates</h2>
+    <div class="news" id="actu">
+      <h3 id="newsTitle">Prochain rendez-vous à ne pas manquer</h3>
+      <div id="newsBody">
+        <p>Retrouvez-nous le 31 décembre 2026 à Vaunaveys-la-Rochette (Drôme) pour le New Year's Blues Dance Weekend.</p>
+        <p>Nous préparons également un nouveau répertoire et quelques belles surprises à découvrir en 2027.</p>
+      </div>
+    </div>
+  </div>
+  <div class="programme-list">
+    <ol class="shows" id="shows"></ol>
+    <details class="past" id="pastWrap" hidden>
+      <summary><span data-l="fr">Dates passées</span><span data-l="en">Past dates</span></summary>
+      <ol class="shows shows-past" id="showsPast"></ol>
+    </details>
+    <noscript><p>31 décembre 2026 · New Year's Blues Dance Weekend · Vaunaveys-la-Rochette (Drôme)</p></noscript>
+  </div>
+</section>
+
+<!-- ───────── Vidéos : les morceaux ───────── -->
+<section class="videos" id="videos">
+  <h2><span data-l="fr">Vidéos</span><span data-l="en">Videos</span></h2>
+  <div class="videos-grid">
+    <div class="screen" id="screen">
+      <button type="button" class="screen-play" id="screenPlay">
+        <img id="screenPoster" src="media/videos/us5AlkzWWXM.jpg" width="1280" height="720" alt="">
+        <span class="play-disc" aria-hidden="true"><svg viewBox="0 0 16 16" width="26" height="26"><path d="M4.5 2.5v11l9-5.5z"/></svg></span>
+        <span class="sr" id="screenLabel">Lire la vidéo</span>
+      </button>
+    </div>
+    <ol class="setlist" id="setlist"></ol>
+  </div>
+</section>
+
+<!-- ───────── Soirées : la salle rouge ───────── -->
+<section class="nights" id="soirees">
+  <div class="nights-head">
+    <h2><span data-l="fr">Soirées</span><span data-l="en">Nights</span></h2>
+    <p>
+      <span data-l="fr">Les nuits passées, à revivre en photos et en vidéos. Ouvrez une soirée, elle défile toute seule.</span>
+      <span data-l="en">Past nights, in photos and videos. Open one and it plays by itself.</span>
+    </p>
+  </div>
+  <ul class="night-list" id="nights"></ul>
+</section>
+
+<!-- ───────── Photos ───────── -->
+<section class="wall-section" id="photos">
+  <h2>Photos</h2>
+  <ul class="wall" id="wall"></ul>
+</section>
+
+<!-- ───────── Contact ───────── -->
+<section class="contact" id="contact">
+  <div class="contact-text">
+    <h2><span data-l="fr">Restons en contact&nbsp;!</span><span data-l="en">Let’s keep in touch!</span></h2>
+    <p data-l="fr">Un concert, un évènement ou une question&nbsp;? Laissez-nous un message, nous serons ravis de vous répondre&nbsp;!</p>
+    <p data-l="en">Planning a concert or event, or simply have a question? Drop us a message, we’d love to hear from you!</p>
+  </div>
+  <div class="contact-ways">
+    <a class="way" id="wayMail" hidden href="#">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+      <span class="way-main"><span data-l="fr">Écrire un e-mail</span><span data-l="en">Send an e-mail</span></span>
+      <span class="way-sub" id="wayMailSub"></span>
+    </a>
+    <a class="way" href="https://ig.me/m/around.midnight.band" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.6" class="dot"/></svg>
+      <span class="way-main"><span data-l="fr">Écrire sur Instagram</span><span data-l="en">Message us on Instagram</span></span>
+      <span class="way-sub">@around.midnight.band</span>
+    </a>
+    <a class="way" href="https://www.instagram.com/around.midnight.band/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10"/></svg>
+      <span class="way-main"><span data-l="fr">Suivre le groupe sur Instagram</span><span data-l="en">Follow the band on Instagram</span></span>
+      <span class="way-sub">instagram.com/around.midnight.band</span>
+    </a>
+    <a class="way" href="https://www.facebook.com/profile.php?id=61595792473527" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M14 8.5V7c0-1 .5-1.5 1.5-1.5H17V3h-2.2C12.4 3 11 4.5 11 6.8v1.7H8.5V11H11v10h3V11h2.6l.4-2.5z"/></svg>
+      <span class="way-main"><span data-l="fr">Page Facebook</span><span data-l="en">Facebook page</span></span>
+      <span class="way-sub">Around Midnight</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-name">Around Midnight</p>
+  <p class="foot-note">
+    <span data-l="fr">Photos © leurs auteurs. Vidéos : chaîne YouTube d’Arnaud Lacarte.</span>
+    <span data-l="en">Photos © their authors. Videos: Arnaud Lacarte’s YouTube channel.</span>
+  </p>
+  <a class="foot-admin" href="admin/"><span data-l="fr">Espace webmaster</span><span data-l="en">Webmaster area</span></a>
+</footer>
+
+<!-- Lecteur plein écran (soirées et photos) -->
+<dialog class="story" id="story" aria-label="Lecteur">
+  <div class="story-bars" id="storyBars"></div>
+  <div class="story-top">
+    <div class="story-id">
+      <p class="story-title" id="storyTitle"></p>
+      <p class="story-meta" id="storyMeta"></p>
+    </div>
+    <div class="story-tools">
+      <button type="button" class="story-btn" id="storyPause" aria-pressed="false">
+        <svg class="i-pause" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+        <svg class="i-play" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg>
+        <span class="sr" id="storyPauseLabel">Pause</span>
+      </button>
+      <button type="button" class="story-btn" id="storyClose">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="sr" id="storyCloseLabel">Fermer</span>
+      </button>
+    </div>
+  </div>
+  <div class="story-stage" id="storyStage"></div>
+  <div class="story-intro" id="storyIntro"></div>
+  <button type="button" class="story-nav story-prev" id="storyPrev"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr" id="storyPrevLabel">Précédent</span></button>
+  <button type="button" class="story-nav story-next" id="storyNext"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr" id="storyNextLabel">Suivant</span></button>
+  <p class="story-count" id="storyCount" aria-live="polite"></p>
+</dialog>
+
+<script type="module" src="assets/js/site.js"></script>
+<script type="module" src="assets/js/minuit.js"></script>
+</body>
+</html>
