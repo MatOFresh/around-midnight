@@ -101,19 +101,19 @@ export class GitHub {
       tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
     }
     onProgress(total, total, '');
-    const gone = remove.map((path) => ({ path, mode: '100644', type: 'blob', sha: null }));
-
     for (let attempt = 0; attempt < 3; attempt++) {
       const ref = await this.call(`/git/ref/heads/${enc(this.repo.branch)}`);
       const head = ref.object.sha;
       const parent = await this.call(`/git/commits/${head}`);
-      let made;
-      try {
-        made = await this.call('/git/trees', { method: 'POST', body: { base_tree: parent.tree.sha, tree: [...tree, ...gone] } });
-      } catch (e) {
-        if (!gone.length) throw e;
-        made = await this.call('/git/trees', { method: 'POST', body: { base_tree: parent.tree.sha, tree } }); // un fichier à supprimer n'existait plus
+      // On ne demande la suppression que des fichiers réellement présents : GitHub refuse tout le reste.
+      let gone = [];
+      if (remove.length) {
+        const now = await this.call(`/git/trees/${parent.tree.sha}?recursive=1`);
+        const present = new Set((now.tree || []).map((t) => t.path));
+        gone = [...new Set(remove)].filter((path) => present.has(path)).map((path) => ({ path, mode: '100644', type: 'blob', sha: null }));
       }
+      if (!tree.length && !gone.length) return head; // rien à changer
+      const made = await this.call('/git/trees', { method: 'POST', body: { base_tree: parent.tree.sha, tree: [...tree, ...gone] } });
       const commit = await this.call('/git/commits', { method: 'POST', body: { message, tree: made.sha, parents: [head] } });
       try {
         await this.call(`/git/refs/heads/${enc(this.repo.branch)}`, { method: 'PATCH', body: { sha: commit.sha } });
