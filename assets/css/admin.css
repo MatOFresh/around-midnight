@@ -149,7 +149,12 @@ button:disabled { opacity: 0.45; cursor: default; translate: none; }
 .showrow label { font-size: 0.9rem; color: var(--ink-dim); margin-bottom: 0.25rem; }
 .showrow .rm { grid-column: 1 / -1; justify-self: start; padding: 0.6rem 0.9rem; border-color: var(--rule); color: var(--ink-dim); }
 
-#displayForm, #mailForm, #passForm, #videoAdd { max-width: 40rem; }
+#displayForm, #mailForm, #passForm, #videoAdd, #musicForm { max-width: 40rem; }
+.sound { display: grid; gap: 0.7rem; justify-items: start; margin: 0 0 1.25rem; padding: 1rem 1.1rem; background: var(--sheet); border: 1px solid var(--rule); }
+.sound audio { width: 100%; }
+.sound-name { font-weight: 500; overflow-wrap: anywhere; }
+input[type="file"] { padding: 0.6rem; cursor: pointer; }
+input[type="file"]::file-selector-button { margin-right: 0.9rem; padding: 0.55rem 0.9rem; font: 600 0.74rem/1 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); background: none; border: 1px solid var(--ink); cursor: pointer; }
 #displayForm h2 { margin-top: 1.5rem; }
 #mailForm, #passForm { margin-top: 3rem; padding-top: 0.5rem; border-top: 1px solid var(--rule); }
 

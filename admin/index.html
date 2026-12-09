@@ -76,6 +76,7 @@
     <button type="button" role="tab" id="tab-nights" aria-controls="panel-nights" aria-selected="true">Soirées</button>
     <button type="button" role="tab" id="tab-shows" aria-controls="panel-shows" aria-selected="false">Dates</button>
     <button type="button" role="tab" id="tab-videos" aria-controls="panel-videos" aria-selected="false">Vidéos</button>
+    <button type="button" role="tab" id="tab-music" aria-controls="panel-music" aria-selected="false">Musique</button>
     <button type="button" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false">Actualité</button>
     <button type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false">Réglages</button>
   </nav>
@@ -179,6 +180,42 @@
     <ul class="rows" id="videoRows"></ul>
     <p class="err" id="videosErr" role="alert" hidden></p>
     <div class="actions"><button type="button" class="go" id="videosSave">Publier les vidéos</button></div>
+  </section>
+
+  <!-- Musique : le disque de la page d'accueil -->
+  <section class="panel" id="panel-music" role="tabpanel" aria-labelledby="tab-music" hidden>
+    <div class="panel-head"><h1>Musique</h1></div>
+    <p class="intro">Le morceau que joue le disque de la page d’accueil. Sans fichier son, le bouton du disque ouvre la vidéo du morceau à la place.</p>
+    <form id="musicForm" novalidate>
+      <div class="grid2">
+        <div class="field"><label for="mTitle">Titre du morceau</label><input id="mTitle" placeholder="Stronger Than Me"></div>
+        <div class="field">
+          <label for="mVideo">Vidéo du même morceau <span class="hint">utilisée s’il n’y a pas de son</span></label>
+          <select id="mVideo"></select>
+        </div>
+      </div>
+
+      <h2>Le fichier son</h2>
+      <div class="sound" id="mCurrent" hidden>
+        <p class="sound-name" id="mCurrentName"></p>
+        <audio id="mCurrentPlayer" controls preload="none"></audio>
+        <button type="button" class="quiet" id="mRemove">Retirer ce son</button>
+      </div>
+      <p class="empty" id="mNone">Aucun son pour l’instant.</p>
+
+      <div class="field">
+        <label for="mFile">Envoyer un nouveau morceau <span class="hint">MP3 conseillé, 20 Mo au plus</span></label>
+        <input id="mFile" type="file" accept=".mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav">
+      </div>
+      <div class="sound" id="mPicked" hidden>
+        <p class="sound-name" id="mPickedName"></p>
+        <audio id="mPickedPlayer" controls preload="metadata"></audio>
+      </div>
+      <p class="intro">Envoyez un enregistrement du groupe lui-même. S’il s’agit d’une reprise, vérifiez que vous avez le droit de la diffuser sur votre site.</p>
+
+      <p class="err" id="musicErr" role="alert" hidden></p>
+      <div class="actions"><button type="submit" class="go">Publier le disque</button></div>
+    </form>
   </section>
 
   <!-- Actualité -->

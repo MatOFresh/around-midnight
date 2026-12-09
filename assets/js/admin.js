@@ -119,7 +119,7 @@ async function enter() {
   if (!Array.isArray(shows)) shows = [];
   site = site && typeof site === 'object' ? site : {};
   vids = Array.isArray(site.videos) ? site.videos.map((v) => ({ ...v })) : [];
-  renderNights(); renderShows(); renderVideoRows(); fillNews(); fillSettings();
+  renderNights(); renderShows(); renderVideoRows(); fillMusic(); fillNews(); fillSettings();
   show('viewApp');
 }
 
@@ -187,7 +187,7 @@ $('setupForm').addEventListener('submit', async (e) => {
 });
 
 /* ───── Onglets ───── */
-const TABS = ['nights', 'shows', 'videos', 'news', 'settings'];
+const TABS = ['nights', 'shows', 'videos', 'music', 'news', 'settings'];
 TABS.forEach((t) => $(`tab-${t}`).addEventListener('click', () => {
   TABS.forEach((x) => { $(`tab-${x}`).setAttribute('aria-selected', String(x === t)); $(`panel-${x}`).hidden = x !== t; });
   notice('');
@@ -526,7 +526,83 @@ $('videoAdd').addEventListener('submit', (e) => {
 $('videosSave').addEventListener('click', async () => {
   fail('videosErr', '');
   const ok = await saveSite((s) => { s.videos = vids.map((v) => ({ ...v })); }, 'Vidéos mises à jour', 'videosErr');
-  if (ok) { renderVideoRows(); notice(PUBLISHED, true); }
+  if (ok) { renderVideoRows(); fillMusic(); notice(PUBLISHED, true); }
+});
+
+/* ───── Musique : le disque de la page d'accueil ───── */
+const AUDIO_EXT = ['mp3', 'm4a', 'aac', 'ogg', 'oga', 'opus', 'wav'];
+const AUDIO_MAX_MB = 20;
+let pickedAudio = null; // { file, ext, url }
+let removeAudio = false;
+const audioPath = () => (site.vinyl && typeof site.vinyl.audio === 'string' ? site.vinyl.audio : '');
+
+function fillMusic() {
+  const v = site.vinyl || {};
+  $('mTitle').value = v.title || '';
+  const select = $('mVideo');
+  select.textContent = '';
+  const wanted = v.video || '';
+  const options = vids.map((x) => [x.id, x.by ? `${x.title} (${x.by})` : x.title]);
+  if (wanted && !options.some(([id]) => id === wanted)) options.push([wanted, `Vidéo ${wanted}`]);
+  options.unshift(['', 'Aucune']);
+  options.forEach(([id, label]) => { const o = el('option', '', label); o.value = id; select.append(o); });
+  select.value = wanted;
+  clearPicked();
+  removeAudio = false;
+  showCurrentAudio();
+}
+function showCurrentAudio() {
+  const path = removeAudio ? '' : audioPath();
+  $('mCurrent').hidden = !path;
+  $('mNone').hidden = Boolean(path);
+  $('mNone').textContent = removeAudio && audioPath() ? 'Le son sera retiré à la publication.' : 'Aucun son pour l’instant.';
+  if (path) {
+    $('mCurrentName').textContent = `En ligne : ${path.split('/').pop()}`;
+    $('mCurrentPlayer').src = `../${path}`;
+  } else {
+    $('mCurrentPlayer').removeAttribute('src');
+  }
+}
+function clearPicked() {
+  if (pickedAudio) URL.revokeObjectURL(pickedAudio.url);
+  pickedAudio = null;
+  $('mFile').value = '';
+  $('mPicked').hidden = true;
+  $('mPickedPlayer').removeAttribute('src');
+}
+$('mFile').addEventListener('change', (e) => {
+  fail('musicErr', '');
+  const file = e.target.files[0];
+  if (pickedAudio) { URL.revokeObjectURL(pickedAudio.url); pickedAudio = null; }
+  $('mPicked').hidden = true;
+  if (!file) return;
+  const ext = (file.name.match(/\.([a-z0-9]+)$/i) || [0, ''])[1].toLowerCase();
+  if (!AUDIO_EXT.includes(ext)) { e.target.value = ''; fail('musicErr', `« ${file.name} » n’est pas un fichier son reconnu. Utilisez un MP3 (ou M4A, OGG, WAV).`); return; }
+  if (file.size > AUDIO_MAX_MB * 1024 * 1024) { e.target.value = ''; fail('musicErr', `« ${file.name} » pèse ${Math.round(file.size / 1048576)} Mo. La limite est de ${AUDIO_MAX_MB} Mo : exportez le morceau en MP3.`); return; }
+  pickedAudio = { file, ext, url: URL.createObjectURL(file) };
+  $('mPickedName').textContent = `À publier : ${file.name} (${(file.size / 1048576).toFixed(1).replace('.', ',')} Mo)`;
+  $('mPickedPlayer').src = pickedAudio.url;
+  $('mPicked').hidden = false;
+  dirty = true;
+});
+$('mRemove').addEventListener('click', () => { removeAudio = true; dirty = true; showCurrentAudio(); });
+$('musicForm').addEventListener('input', () => { dirty = true; });
+$('musicForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  fail('musicErr', '');
+  const title = $('mTitle').value.trim();
+  if (!title) { fail('musicErr', 'Indiquez le titre du morceau.'); $('mTitle').focus(); return; }
+  const old = audioPath();
+  let audio = removeAudio ? '' : old;
+  const files = []; const remove = [];
+  if (pickedAudio) {
+    audio = `media/audio/${slug(title)}-${rand()}.${pickedAudio.ext}`;
+    const blob = pickedAudio.file;
+    files.push({ path: audio, base64: () => blobToBase64(blob) });
+  }
+  if (old && old !== audio && old.startsWith('media/audio/')) remove.push(old);
+  const ok = await saveSite((s) => { s.vinyl = { title, audio, video: $('mVideo').value }; }, `Disque de la page d’accueil : ${title}`, 'musicErr', files, remove);
+  if (ok) { fillMusic(); notice(PUBLISHED, true); }
 });
 
 /* ───── Actualité et réglages ───── */
@@ -544,13 +620,13 @@ function fillSettings() {
   if ($('dVideos').selectedIndex < 0) $('dVideos').value = '7';
   $('pUser').value = user;
 }
-async function saveSite(change, message, errId) {
+async function saveSite(change, message, errId, files = [], remove = []) {
   let latest;
   try { latest = await gh.readJSON('data/site.json', {}); } catch (err) { fail(errId, explain(err)); return false; }
   latest = latest && typeof latest === 'object' ? latest : {};
   change(latest);
   try {
-    await publish(message, [{ path: 'data/site.json', text: `${JSON.stringify(latest, null, 2)}\n` }]);
+    await publish(message, [...files, { path: 'data/site.json', text: `${JSON.stringify(latest, null, 2)}\n` }], remove);
   } catch (err) { fail(errId, explain(err)); return false; }
   site = latest; dirty = false;
   return true;

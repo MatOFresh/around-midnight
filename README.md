@@ -37,6 +37,7 @@ Adresse : `…/admin/` (lien « Espace webmaster » en bas de la page publique).
 - **Soirées** : créer une soirée (nom, date, lieu, quelques phrases), déposer les photos et vidéos, choisir la photo de couverture, publier. Les photos sont allégées automatiquement. Une vidéo de plus de 45 Mo se met sur YouTube, puis on colle son lien.
 - **Dates** : ajouter, corriger ou retirer une date de concert. Les dates passées se rangent toutes seules.
 - **Vidéos** : ajouter une vidéo YouTube (lien, titre, artiste d'origine), changer l'ordre, retirer.
+- **Musique** : le morceau joué par le disque de la page d'accueil (titre, fichier son MP3 de 20 Mo au plus, vidéo du même morceau utilisée s'il n'y a pas de son). N'envoyer qu'un enregistrement du groupe ; pour une reprise, vérifier le droit de la diffuser sur le site.
 - **Actualité** : le petit texte affiché à côté des dates, en français et en anglais.
 - **Réglages** : le nombre de soirées et de vidéos montrées sur la page d'accueil (3, 5, 10, 20 ou toutes), l'adresse e-mail de contact, et le changement de mot de passe.
 
@@ -82,4 +83,4 @@ Supprimer la ligne `<meta name="robots" content="noindex">` dans `index.html`.
 
 ## Crédits
 
-Textes, photos et vidéos : Around Midnight et leurs auteurs respectifs. Les deux visuels d'ambiance sans personnage (scène vide en fond de couverture, plancher de danse en tête des archives, dossier `media/visuals/`) ont été générés par IA avec Higgsfield. Polices : Bodoni Moda et Jost (licence SIL Open Font).
+Textes, photos et vidéos : Around Midnight et leurs auteurs respectifs. Visuels générés par IA avec Higgsfield, sans photo du groupe : les deux ambiances sans personnage (`media/visuals/`), le couple dessiné et animé de la section Dates (`media/loops/`), le disque et la texture d'usure de la pochette (`media/vinyle/`). Polices : Bodoni Moda et Jost (licence SIL Open Font).

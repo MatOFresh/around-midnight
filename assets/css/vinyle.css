@@ -1,0 +1,74 @@
+/* Around Midnight — le disque de la couverture : la photo du trio habillée en pochette de 33 tours
+   à l'ancienne, usée, avec un vinyle à moitié sorti.
+   Va avec assets/js/vinyle.js, qui pose .has-sleeve sur .cover, insère le disque (avant .cover-photo),
+   le bandeau, le titre, l'usure et le bouton (dans .cover-photo), et qui pose --vx, --vy, --vw sur .cover :
+   la position et la largeur de la pochette. Les tailles de texte en dépendent, pour que la pochette
+   se réduise comme une image.
+   Se charge après site.css et minuit.css. Sans le script, la photo garde sa forme d'origine. */
+.cover.has-sleeve { --sleeve-paper: oklch(0.9 0.045 88); --sleeve-ink: oklch(0.22 0.06 266); }
+
+/* ───── La pochette : carrée, bandeau crème, photo, titre sur aplat vermillon ───── */
+.cover.has-sleeve .cover-photo { align-self: center; aspect-ratio: 1; margin-bottom: clamp(1rem, 4vh, 3rem); padding: 0; overflow: hidden;
+  background: var(--sleeve-paper); border-radius: 2px; rotate: -2.2deg;
+  box-shadow: 0 34px 70px -24px oklch(0.08 0.04 267 / 0.85), inset 0 0 0 1px oklch(0.2 0.03 60 / 0.25); }
+.cover.has-sleeve .cover-photo img { position: absolute; left: 0; top: 11%; width: 100%; height: 64%; aspect-ratio: auto;
+  object-fit: cover; object-position: 50% 10%; filter: sepia(0.22) contrast(1.06) brightness(0.98); }
+
+.sleeve-top { position: absolute; inset: 0 0 auto 0; height: 11%; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4.5%; color: var(--sleeve-ink); font: 600 calc(var(--vw, 400px) * 0.0235)/1 var(--text); letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+.sleeve-title { position: absolute; inset: 75% 0 0 0; display: grid; align-content: center; justify-items: start; gap: calc(var(--vw, 400px) * 0.012);
+  padding: 0 4.5% calc(var(--vw, 400px) * 0.008); background: var(--red); color: var(--sleeve-paper); }
+.sleeve-name { font: 800 calc(var(--vw, 400px) * 0.111)/0.9 var(--display); letter-spacing: -0.03em; white-space: nowrap; margin-left: -0.03em; }
+.sleeve-sub { font: 600 calc(var(--vw, 400px) * 0.026)/1 var(--text); letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+.sleeve-sub i { display: inline-block; width: 1.6em; height: 1px; margin: 0 0.5em 0.3em; background: currentColor; }
+
+/* L'usure : éraflures et marque circulaire du disque, en clair sur noir, fondues en « screen » ;
+   un jaunissement et des bords assombris par-dessus. */
+.sleeve-wear { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0.85;
+  background: url("../../media/vinyle/usure.jpg") center / 102.5% 102.5% no-repeat; }
+.cover.has-sleeve .cover-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+  background: radial-gradient(120% 120% at 50% 45%, oklch(0.97 0.03 88) 55%, oklch(0.78 0.07 75) 100%);
+  box-shadow: inset 0 0 calc(var(--vw, 400px) * 0.05) oklch(0.3 0.05 60 / 0.4); }
+
+/* ───── Le disque : à moitié dans la pochette ; à l'écoute, il sort davantage et tourne ───── */
+.vinyle-disc { position: absolute; z-index: 1; left: calc(var(--vx, 0px) + var(--vw, 0px) * 0.04); top: calc(var(--vy, 0px) + var(--vw, 0px) * 0.04);
+  width: calc(var(--vw, 0px) * 0.92); aspect-ratio: 1; overflow: hidden; border-radius: 50%; pointer-events: none;
+  opacity: 0; translate: 0 0; box-shadow: 0 18px 40px -14px oklch(0.08 0.04 267 / 0.9);
+  transition: translate 0.9s var(--out), opacity 0.5s; }
+.has-vinyle .vinyle-disc { opacity: 1; translate: calc(var(--vw, 0px) * -0.36) 0; }
+.has-vinyle.is-spinning .vinyle-disc { translate: calc(var(--vw, 0px) * -0.5) 0; }
+/* L'image a une fine marge blanche : agrandie d'un cheveu, le cercle la rogne. */
+.vinyle-disc img { position: absolute; left: 50%; top: 50%; width: 101.8%; height: 101.8%; max-width: none; translate: -50% -50%;
+  animation: vinyle-tour 1.8s linear infinite; animation-play-state: paused; }
+.is-spinning .vinyle-disc img { animation-play-state: running; }
+@keyframes vinyle-tour { to { rotate: 360deg; } } /* 33 tours un tiers par minute */
+
+/* ───── Le bouton : une étiquette collée sur la photo de la pochette ───── */
+.vinyle-play { position: absolute; z-index: 2; left: 4.5%; top: calc(11% + var(--vw, 400px) * 0.03); display: inline-flex; align-items: center; gap: 0.9em;
+  padding: 0.6em 1.3em 0.6em 0.6em; background: var(--silver); color: var(--ink);
+  font: 600 clamp(0.56rem, calc(var(--vw, 400px) * 0.0252), 0.72rem)/1.15 var(--text); letter-spacing: 0.13em; text-transform: uppercase; text-align: left;
+  box-shadow: 0 10px 24px -12px oklch(0.1 0.05 267 / 0.9);
+  transition: background-color 0.25s, translate 0.25s var(--out), box-shadow 0.25s var(--out); }
+.vinyle-play:hover { background: #fff; translate: 0 -2px; box-shadow: 0 16px 28px -12px oklch(0.1 0.05 267 / 0.9); }
+.vinyle-play:active { translate: 0 0; }
+.vinyle-play::after { content: ""; position: absolute; inset: -0.5rem; } /* zone de toucher élargie sur téléphone */
+.vinyle-ico { display: grid; place-items: center; flex: none; width: 2.9em; height: 2.9em; border-radius: 50%; background: var(--ink); color: var(--silver); }
+.vinyle-ico svg { width: 1.15em; height: 1.15em; fill: currentColor; }
+.vinyle-ico .i-play { translate: 1px 0; }
+.vinyle-ico .i-pause, .vinyle-play[aria-pressed="true"] .i-play { display: none; }
+.vinyle-play[aria-pressed="true"] .i-pause { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* À minuit, la pochette ne se balance pas (le disque ne la suivrait pas) : on garde seulement sa découverte. */
+  .js .cover.has-sleeve.is-midnight .cover-photo { animation: uncover 1.25s var(--out) 0.3s forwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vinyle-disc img { animation: none; } /* le disque sort, mais ne tourne pas */
+}
+
+/* Téléphone : la pochette est centrée, sans place sur les côtés. Le disque sort par le haut. */
+@media (max-width: 48rem) {
+  .cover.has-sleeve .cover-photo { margin-top: calc(var(--vw, 300px) * 0.36); margin-bottom: 2.75rem; }
+  .has-vinyle .vinyle-disc { translate: 0 calc(var(--vw, 0px) * -0.33); }
+  .has-vinyle.is-spinning .vinyle-disc { translate: 0 calc(var(--vw, 0px) * -0.44); }
+}
