@@ -10,10 +10,11 @@ Ce site est une proposition faite au groupe. Tant que la ligne `<meta name="robo
 | Élément | Rôle |
 | --- | --- |
 | `index.html` | La page publique |
+| `archives.html` | Toutes les soirées (par année, avec recherche), toutes les vidéos, les dates passées |
 | `admin/` | L'espace webmaster |
 | `data/shows.json` | Les dates de concerts |
 | `data/events.json` | Les soirées (titres, textes, liste des photos et vidéos) |
-| `data/site.json` | L'actualité, les liens de contact, la liste des vidéos YouTube, les photos hors soirées |
+| `data/site.json` | L'actualité, les liens de contact, la liste des vidéos YouTube, les photos hors soirées, le nombre d'éléments montrés sur l'accueil |
 | `media/` | Les photos et vidéos |
 | `assets/` | Styles, scripts, polices (tout est hébergé avec le site, rien ne vient d'un service tiers sauf les vidéos YouTube) |
 
@@ -35,8 +36,13 @@ Adresse : `…/admin/` (lien « Espace webmaster » en bas de la page publique).
 
 - **Soirées** : créer une soirée (nom, date, lieu, quelques phrases), déposer les photos et vidéos, choisir la photo de couverture, publier. Les photos sont allégées automatiquement. Une vidéo de plus de 45 Mo se met sur YouTube, puis on colle son lien.
 - **Dates** : ajouter, corriger ou retirer une date de concert. Les dates passées se rangent toutes seules.
+- **Vidéos** : ajouter une vidéo YouTube (lien, titre, artiste d'origine), changer l'ordre, retirer.
 - **Actualité** : le petit texte affiché à côté des dates, en français et en anglais.
-- **Réglages** : l'adresse e-mail de contact affichée sur le site, et le changement de mot de passe.
+- **Réglages** : le nombre de soirées et de vidéos montrées sur la page d'accueil (3, 5, 10, 20 ou toutes), l'adresse e-mail de contact, et le changement de mot de passe.
+
+### Quand il y aura beaucoup de soirées
+
+La page d'accueil ne montre que les soirées et vidéos les plus récentes, selon le réglage choisi. Tout le reste reste accessible dans la page Archives (bouton sous les soirées, lien en bas de page), rangé par année, avec une recherche par nom ou par ville.
 
 Après chaque publication, le site public est à jour en une minute environ.
 
@@ -72,9 +78,8 @@ Supprimer la ligne `<meta name="robots" content="noindex">` dans `index.html`.
 ## Modifier ce qui n'est pas dans l'espace webmaster
 
 - Texte de présentation du trio, noms et photos des musiciens : dans `index.html`, section « Le trio ».
-- Liste des vidéos : dans `data/site.json`, rubrique `videos` (l'identifiant est la suite de 11 caractères à la fin de l'adresse YouTube ; la miniature se range dans `media/videos/`).
 - Liens Instagram et Facebook : dans `index.html`.
 
 ## Crédits
 
-Textes, photos et vidéos : Around Midnight et leurs auteurs respectifs. Polices : Bodoni Moda et Jost (licence SIL Open Font).
+Textes, photos et vidéos : Around Midnight et leurs auteurs respectifs. Les deux visuels d'ambiance sans personnage (scène vide en fond de couverture, plancher de danse en tête des archives, dossier `media/visuals/`) ont été générés par IA avec Higgsfield. Polices : Bodoni Moda et Jost (licence SIL Open Font).

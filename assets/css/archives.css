@@ -1,0 +1,62 @@
+/* Archives — même carnet, pages du fond : tout ce que le trio a joué, rangé par année. */
+
+.a-bar { position: sticky; top: 0; }
+.a-bar .bar-name { opacity: 1; translate: 0 0; }
+.a-back { font: 500 0.78rem/1 var(--text); letter-spacing: 0.15em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 0.3em;
+  text-decoration-color: oklch(0.94 0.014 258 / 0.45); white-space: nowrap; }
+.a-back:hover { text-decoration-color: currentColor; }
+
+.a-head { padding: clamp(3.5rem, 9vw, 7rem) var(--pad) clamp(2.5rem, 5vw, 4rem);
+  background:
+    linear-gradient(to bottom, oklch(0.19 0.075 267 / 0.35), var(--blue) 98%),
+    linear-gradient(to right, oklch(0.255 0.092 266 / 0.9) 0%, oklch(0.255 0.092 266 / 0.45) 55%, transparent 85%),
+    url("../../media/visuals/plancher-minuit.jpg") 100% 30% / cover no-repeat,
+    var(--blue); }
+.a-head h1 { font: 800 clamp(3.2rem, 9vw, 7rem)/0.9 var(--display); letter-spacing: -0.03em; }
+.a-lead { margin-top: 1.25rem; max-width: 40ch; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.45; color: var(--silver); }
+.a-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 1.5rem 2.5rem; margin-top: clamp(2rem, 4vw, 3.25rem); }
+.a-search { flex: 0 1 24rem; min-width: min(100%, 16rem); }
+.a-search label { display: block; margin-bottom: 0.5rem; font: 500 0.76rem/1.2 var(--text); letter-spacing: 0.15em; text-transform: uppercase; color: var(--silver-dim); }
+.a-search input { width: 100%; padding: 0.85rem 1rem; font: 400 1.05rem/1.2 var(--text); color: var(--silver); caret-color: var(--silver);
+  background: oklch(0.19 0.075 267 / 0.72); border: 1px solid oklch(0.94 0.014 258 / 0.45); border-radius: 0; }
+.a-search input:hover { border-color: oklch(0.94 0.014 258 / 0.7); }
+.a-search input:focus-visible { outline: 2px solid var(--silver); outline-offset: 2px; }
+.a-years { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.a-years button { padding: 0.72rem 0.95rem; border: 1px solid oklch(0.94 0.014 258 / 0.45); color: var(--silver-dim);
+  font: 600 0.8rem/1 var(--text); letter-spacing: 0.12em; font-variant-numeric: tabular-nums; transition: background-color 0.2s, color 0.2s; }
+.a-years button:hover { color: var(--silver); background: oklch(0.94 0.014 258 / 0.1); }
+.a-years button[aria-pressed="true"] { background: var(--silver); color: var(--ink); border-color: var(--silver); }
+
+.a-nights, .a-videos { padding: clamp(3rem, 7vw, 6rem) var(--pad); }
+.a-nights { background: var(--blue) var(--grain); }
+.a-videos { background: var(--blue-deep) var(--grain); }
+.a-count { margin-left: 0.6rem; font: 500 0.8rem/1 var(--text); letter-spacing: 0.15em; text-transform: uppercase; color: var(--silver-dim); vertical-align: 0.5em; white-space: nowrap; }
+.a-year { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 1.25rem var(--gap); padding-top: clamp(2rem, 4vw, 3.25rem);
+  margin-top: clamp(2rem, 4vw, 3.25rem); border-top: 1px solid oklch(0.94 0.014 258 / 0.22); }
+.a-year-name { position: sticky; top: 5rem; align-self: start; font: 800 clamp(2.2rem, 5vw, 4rem)/0.9 var(--display); letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+.a-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.75rem); }
+.a-card, .a-video { display: block; width: 100%; text-align: left; }
+.a-card-img, .a-video-img { position: relative; display: block; overflow: hidden; background: var(--blue-deep); }
+.a-card-img { aspect-ratio: 4 / 3; }
+.a-video-img { aspect-ratio: 16 / 9; background: var(--night); }
+.a-card-img img, .a-video-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: scale 0.9s var(--out), filter 0.4s; }
+.a-card:hover img, .a-video:hover img { scale: 1.04; filter: brightness(1.08); }
+.a-card-title { display: block; margin-top: 0.85rem; font: 600 clamp(1.2rem, 1.8vw, 1.5rem)/1.15 var(--display); letter-spacing: -0.012em; text-wrap: balance; }
+.a-card-meta { display: block; margin-top: 0.4rem; font: 500 0.72rem/1.35 var(--text); letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver-dim); }
+.a-vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.75rem); margin-top: clamp(1.75rem, 4vw, 3rem); }
+.a-video .play-disc { width: 3.4rem; height: 3.4rem; }
+.a-video:hover .play-disc { scale: 1.08; background: #fff; }
+.a-empty { margin-top: 2rem; font-size: 1.1rem; color: var(--silver-dim); }
+.a-dates .a-empty { color: var(--ink-dim); margin-top: 0; }
+
+@media (max-width: 62rem) {
+  .a-bar .bar-nav { display: none; }
+  .a-year { grid-template-columns: minmax(0, 1fr); }
+  .a-year-name { position: static; }
+}
+@media (max-width: 30rem) {
+  .a-bar .bar-name { font-size: 1rem; }
+  .a-back { letter-spacing: 0.1em; font-size: 0.72rem; }
+  .a-grid, .a-vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .a-card-meta { letter-spacing: 0.1em; }
+}

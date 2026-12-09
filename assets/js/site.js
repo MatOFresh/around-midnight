@@ -8,9 +8,9 @@ const pick = (v) => (v && typeof v === 'object' ? v[lang()] || v.fr || v.en || '
 
 const T = {
   fr: { site: 'Site du festival', next: 'Prochaine date', open: 'Ouvrir', photo: ['photo', 'photos'], video: ['vidéo', 'vidéos'],
-        play: 'Lire la vidéo', empty: 'Les premières soirées arrivent bientôt.', allPhotos: 'Photos', see: 'Voir la photo' },
+        play: 'Lire la vidéo', allVideos: 'Toutes les vidéos', empty: 'Les premières soirées arrivent bientôt.', allPhotos: 'Photos', see: 'Voir la photo' },
   en: { site: 'Festival website', next: 'Next date', open: 'Open', photo: ['photo', 'photos'], video: ['video', 'videos'],
-        play: 'Play video', empty: 'The first nights are coming soon.', allPhotos: 'Photos', see: 'View photo' },
+        play: 'Play video', allVideos: 'All videos', empty: 'The first nights are coming soon.', allPhotos: 'Photos', see: 'View photo' },
 };
 const t = (k) => T[lang()][k];
 
@@ -145,7 +145,13 @@ function renderNews(site) {
 /* ───── Vidéos ───── */
 let videos = [];
 let current = 0;
-function poster(v) { return `media/videos/${v.id}.jpg`; }
+function poster(v) { return v.remote ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : `media/videos/${v.id}.jpg`; }
+// Nombre d'éléments récents montrés sur l'accueil (réglable dans l'espace webmaster). 0 = tout montrer.
+function limit(site, key, fallback) {
+  const n = Number(site.display && site.display[key]);
+  return Number.isFinite(n) && n >= 0 ? Math.floor(n) : fallback;
+}
+const latest = (list, n) => (n > 0 ? list.slice(0, n) : list);
 function selectVideo(i, play) {
   current = i;
   const v = videos[i];
@@ -171,7 +177,9 @@ function selectVideo(i, play) {
   }
 }
 function renderVideos(site) {
-  videos = (site.videos || []).filter((v) => v && v.id);
+  const allVideos = (site.videos || []).filter((v) => v && v.id);
+  videos = latest(allVideos, limit(site, 'videos', 7));
+  $('videosMore').hidden = allVideos.length <= videos.length;
   const list = $('setlist');
   list.textContent = '';
   videos.forEach((v, i) => {
@@ -237,7 +245,9 @@ function eventMeta(ev) {
 }
 const toItem = (m) => ({ type: m.type, src: m.src, id: m.id, poster: m.poster, alt: pick(m.alt) });
 
+let shownNights = [];
 function renderNights(events) {
+  shownNights = [];
   const list = $('nights');
   cyclers.forEach((c, node) => { c.stop(); inView.unobserve(node); });
   cyclers.clear();
@@ -245,11 +255,12 @@ function renderNights(events) {
   const sorted = [...events].filter((e) => e && Array.isArray(e.media) && e.media.length)
     .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   if (!sorted.length) { list.append(el('li', 'nights-empty', t('empty'))); return; }
+  shownNights = latest(sorted, limit(data.site, 'nights', 5));
   const cols = [el('li', 'night-col'), el('li', 'night-col')];
   cols.forEach((c) => c.setAttribute('role', 'presentation'));
   list.append(...cols);
 
-  sorted.forEach((ev, index) => {
+  shownNights.forEach((ev, index) => {
     const li = el('div', 'night-item');
     li.style.order = index;
     const btn = el('button', 'night');
@@ -258,7 +269,8 @@ function renderNights(events) {
     const images = ev.media.filter((m) => m.type === 'image');
     const coverItem = images[ev.cover || 0] || images[0];
     const first = coverItem ? coverItem.src : (ev.media.find((m) => m.poster) || {}).poster || '';
-    if (coverItem && coverItem.w && coverItem.h) cover.style.setProperty('--ar', `${coverItem.w} / ${coverItem.h}`);
+    // Format de la couverture : celui de la photo, borné pour qu'un portrait ne prenne pas tout l'écran.
+    if (coverItem && coverItem.w && coverItem.h) cover.style.setProperty('--ar', String(Math.min(1.8, Math.max(0.85, coverItem.w / coverItem.h))));
     const a = el('img'); a.src = first; a.alt = ''; a.loading = 'lazy';
     const b = el('img', 'is-under'); b.alt = '';
     const open = el('span', 'night-open');
@@ -292,8 +304,12 @@ function renderWall(site, events) {
   const wall = $('wall');
   wall.textContent = '';
   const all = [...(site.gallery || []).map((g) => ({ type: 'image', ...g }))];
-  [...events].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
-    .forEach((ev) => (ev.media || []).forEach((m) => { if (m.type === 'image') all.push(m); }));
+  // Le mur ne montre que les soirées affichées sur l'accueil : le reste vit dans les archives.
+  shownNights.forEach((ev) => (ev.media || []).forEach((m) => { if (m.type === 'image') all.push(m); }));
+  const total = all.length;
+  all.splice(36);
+  const hasMore = total > all.length || events.filter((e) => e && Array.isArray(e.media) && e.media.length).length > shownNights.length;
+  $('wallMore').hidden = !hasMore;
   const items = all.map(toItem);
   all.forEach((m, i) => {
     const li = el('li');

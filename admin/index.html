@@ -75,6 +75,7 @@
   <nav class="tabs" role="tablist" aria-label="Rubriques">
     <button type="button" role="tab" id="tab-nights" aria-controls="panel-nights" aria-selected="true">Soirées</button>
     <button type="button" role="tab" id="tab-shows" aria-controls="panel-shows" aria-selected="false">Dates</button>
+    <button type="button" role="tab" id="tab-videos" aria-controls="panel-videos" aria-selected="false">Vidéos</button>
     <button type="button" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false">Actualité</button>
     <button type="button" role="tab" id="tab-settings" aria-controls="panel-settings" aria-selected="false">Réglages</button>
   </nav>
@@ -160,6 +161,26 @@
     </form>
   </section>
 
+  <!-- Vidéos -->
+  <section class="panel" id="panel-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
+    <div class="panel-head"><h1>Vidéos</h1></div>
+    <p class="intro">Les vidéos YouTube du site. Celles du haut de la liste sont montrées sur la page d’accueil, toutes se retrouvent dans les archives.</p>
+    <form id="videoAdd" novalidate>
+      <h2>Ajouter une vidéo</h2>
+      <div class="grid2">
+        <div class="field wide"><label for="vUrl">Lien YouTube</label><input id="vUrl" inputmode="url" placeholder="https://youtu.be/…"></div>
+        <div class="field"><label for="vTitle">Titre du morceau</label><input id="vTitle" placeholder="Misty"></div>
+        <div class="field"><label for="vBy">Artiste d’origine <span class="hint">facultatif</span></label><input id="vBy" placeholder="Erroll Garner"></div>
+      </div>
+      <p class="err" id="videoErr" role="alert" hidden></p>
+      <div class="actions"><button type="submit" class="quiet">Ajouter en haut de la liste</button></div>
+    </form>
+    <h2>Liste des vidéos</h2>
+    <ul class="rows" id="videoRows"></ul>
+    <p class="err" id="videosErr" role="alert" hidden></p>
+    <div class="actions"><button type="button" class="go" id="videosSave">Publier les vidéos</button></div>
+  </section>
+
   <!-- Actualité -->
   <section class="panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
     <div class="panel-head"><h1>Actualité</h1></div>
@@ -179,6 +200,28 @@
   <!-- Réglages -->
   <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
     <div class="panel-head"><h1>Réglages</h1></div>
+    <form id="displayForm" novalidate>
+      <h2>Affichage de la page d’accueil</h2>
+      <p class="intro">La page d’accueil ne montre que les éléments les plus récents. Tout le reste est rangé dans la page Archives, accessible par un bouton sous les soirées.</p>
+      <div class="grid2">
+        <div class="field">
+          <label for="dNights">Soirées affichées</label>
+          <select id="dNights">
+            <option value="3">Les 3 dernières</option><option value="5">Les 5 dernières</option><option value="10">Les 10 dernières</option>
+            <option value="20">Les 20 dernières</option><option value="0">Toutes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dVideos">Vidéos affichées</label>
+          <select id="dVideos">
+            <option value="5">Les 5 premières</option><option value="7">Les 7 premières</option><option value="10">Les 10 premières</option>
+            <option value="20">Les 20 premières</option><option value="0">Toutes</option>
+          </select>
+        </div>
+      </div>
+      <p class="err" id="displayErr" role="alert" hidden></p>
+      <div class="actions"><button type="submit" class="go">Enregistrer l’affichage</button></div>
+    </form>
     <form id="mailForm" novalidate>
       <h2>Adresse de contact</h2>
       <p class="intro">Si vous indiquez une adresse, un bouton « Écrire un e-mail » s’ajoute à la rubrique Contact du site. L’adresse sera visible de tous.</p>

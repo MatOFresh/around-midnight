@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archives · Around Midnight</title>
+<meta name="description" content="Toutes les soirées, vidéos et dates passées du trio blues Around Midnight.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#151c4d">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/archives.css">
+<script>
+  // Langue : choix mémorisé, sinon langue du navigateur. Fait avant l'affichage pour éviter tout clignotement.
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('am-lang'); } catch (e) {}
+    if (l !== 'fr' && l !== 'en') l = (navigator.language || 'fr').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+    document.documentElement.lang = l;
+    document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body class="archives">
+
+<a class="skip" href="#soirees"><span data-l="fr">Aller au contenu</span><span data-l="en">Skip to content</span></a>
+
+<header class="bar is-stuck a-bar">
+  <a class="bar-name" href="./">Around Midnight</a>
+  <nav class="bar-nav" aria-label="Archives">
+    <a href="#soirees"><span data-l="fr">Soirées</span><span data-l="en">Nights</span></a>
+    <a href="#videos"><span data-l="fr">Vidéos</span><span data-l="en">Videos</span></a>
+    <a href="#dates"><span data-l="fr">Dates passées</span><span data-l="en">Past dates</span></a>
+  </nav>
+  <div class="bar-tools">
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-set-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="a-back" href="./"><span data-l="fr">Retour au site</span><span data-l="en">Back to the site</span></a>
+  </div>
+</header>
+
+<main>
+
+<section class="a-head">
+  <h1>Archives</h1>
+  <p class="a-lead">
+    <span data-l="fr">Toutes les soirées du trio, en photos et en vidéos, depuis la première.</span>
+    <span data-l="en">Every night the trio has played, in photos and videos, since the first one.</span>
+  </p>
+  <div class="a-tools">
+    <div class="a-search">
+      <label for="q"><span data-l="fr">Chercher une soirée ou une ville</span><span data-l="en">Search a night or a city</span></label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="a-years" id="years" role="group" aria-label="Années / Years"></div>
+  </div>
+</section>
+
+<section class="a-nights" id="soirees">
+  <h2><span data-l="fr">Soirées</span><span data-l="en">Nights</span> <span class="a-count" id="nightsCount"></span></h2>
+  <div id="nightsByYear"></div>
+  <p class="a-empty" id="nightsEmpty" hidden>
+    <span data-l="fr">Aucune soirée ne correspond à cette recherche.</span>
+    <span data-l="en">No night matches this search.</span>
+  </p>
+</section>
+
+<section class="a-videos" id="videos">
+  <h2><span data-l="fr">Vidéos</span><span data-l="en">Videos</span> <span class="a-count" id="videosCount"></span></h2>
+  <ul class="a-vgrid" id="videoGrid"></ul>
+</section>
+
+<section class="a-dates programme" id="dates">
+  <div class="programme-head">
+    <h2><span data-l="fr">Dates passées</span><span data-l="en">Past dates</span></h2>
+  </div>
+  <div class="programme-list">
+    <ol class="shows" id="pastShows"></ol>
+    <p class="a-empty" id="datesEmpty" hidden>
+      <span data-l="fr">Les dates passées s’afficheront ici au fil de la tournée.</span>
+      <span data-l="en">Past dates will appear here as the tour goes on.</span>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-name">Around Midnight</p>
+  <p class="foot-note">
+    <span data-l="fr">Photos © leurs auteurs. Vidéos : chaîne YouTube d’Arnaud Lacarte.</span>
+    <span data-l="en">Photos © their authors. Videos: Arnaud Lacarte’s YouTube channel.</span>
+  </p>
+  <a class="foot-admin" href="./"><span data-l="fr">Retour au site</span><span data-l="en">Back to the site</span></a>
+</footer>
+
+<!-- Lecteur plein écran (soirées et photos) -->
+<dialog class="story" id="story" aria-label="Lecteur">
+  <div class="story-bars" id="storyBars"></div>
+  <div class="story-top">
+    <div class="story-id">
+      <p class="story-title" id="storyTitle"></p>
+      <p class="story-meta" id="storyMeta"></p>
+    </div>
+    <div class="story-tools">
+      <button type="button" class="story-btn" id="storyPause" aria-pressed="false">
+        <svg class="i-pause" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+        <svg class="i-play" viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg>
+        <span class="sr" id="storyPauseLabel">Pause</span>
+      </button>
+      <button type="button" class="story-btn" id="storyClose">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="sr" id="storyCloseLabel">Fermer</span>
+      </button>
+    </div>
+  </div>
+  <div class="story-stage" id="storyStage"></div>
+  <div class="story-intro" id="storyIntro"></div>
+  <button type="button" class="story-nav story-prev" id="storyPrev"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr" id="storyPrevLabel">Précédent</span></button>
+  <button type="button" class="story-nav story-next" id="storyNext"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr" id="storyNextLabel">Suivant</span></button>
+  <p class="story-count" id="storyCount" aria-live="polite"></p>
+</dialog>
+
+<script type="module" src="assets/js/archives.js"></script>
+</body>
+</html>

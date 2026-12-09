@@ -15,6 +15,7 @@ let vault = null;
 let events = [];
 let shows = [];
 let site = {};
+let vids = [];
 let draft = null;
 let dirty = false;
 
@@ -32,7 +33,7 @@ function icon(d) {
   s.append(p);
   return s;
 }
-const ICON = { left: 'M10 3 5 8l5 5', right: 'm6 3 5 5-5 5', cross: 'M3.5 3.5l9 9M12.5 3.5l-9 9', star: 'M8 2.2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.4l-3.6 1.9.7-4L2.2 6.5l4-.6z' };
+const ICON = { up: 'M3 10l5-5 5 5', down: 'M3 6l5 5 5-5', left: 'M10 3 5 8l5 5', right: 'm6 3 5 5-5 5', cross: 'M3.5 3.5l9 9M12.5 3.5l-9 9', star: 'M8 2.2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.4l-3.6 1.9.7-4L2.2 6.5l4-.6z' };
 
 /* ───── Vues et messages ───── */
 function show(view) {
@@ -117,7 +118,8 @@ async function enter() {
   if (!Array.isArray(events)) events = [];
   if (!Array.isArray(shows)) shows = [];
   site = site && typeof site === 'object' ? site : {};
-  renderNights(); renderShows(); fillNews(); fillSettings();
+  vids = Array.isArray(site.videos) ? site.videos.map((v) => ({ ...v })) : [];
+  renderNights(); renderShows(); renderVideoRows(); fillNews(); fillSettings();
   show('viewApp');
 }
 
@@ -185,7 +187,7 @@ $('setupForm').addEventListener('submit', async (e) => {
 });
 
 /* ───── Onglets ───── */
-const TABS = ['nights', 'shows', 'news', 'settings'];
+const TABS = ['nights', 'shows', 'videos', 'news', 'settings'];
 TABS.forEach((t) => $(`tab-${t}`).addEventListener('click', () => {
   TABS.forEach((x) => { $(`tab-${x}`).setAttribute('aria-selected', String(x === t)); $(`panel-${x}`).hidden = x !== t; });
   notice('');
@@ -476,6 +478,57 @@ $('showsForm').addEventListener('submit', async (e) => {
   notice(PUBLISHED, true);
 });
 
+/* ───── Vidéos ───── */
+function renderVideoRows() {
+  const list = $('videoRows');
+  list.textContent = '';
+  const shown = Number(site.display && site.display.videos);
+  const limit = Number.isFinite(shown) && shown >= 0 ? shown : 7;
+  if (!vids.length) list.append(el('li', 'empty', 'Aucune vidéo pour l’instant.'));
+  vids.forEach((v, i) => {
+    const li = el('li', 'row');
+    const img = el('img');
+    img.src = `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`; img.alt = ''; img.loading = 'lazy';
+    const text = el('div', 'row-text');
+    text.append(el('p', 'row-title', v.title || 'Sans titre'));
+    if (v.by) text.append(el('p', 'row-meta', v.by));
+    if (!limit || i < limit) text.append(el('p', 'row-rank', 'Affichée sur la page d’accueil'));
+    const tools = el('div', 'row-tools');
+    const btn = (label, d, fn, off) => {
+      const b = el('button');
+      b.type = 'button'; b.title = label; b.setAttribute('aria-label', `${label} : ${v.title || i + 1}`);
+      b.disabled = Boolean(off);
+      b.append(icon(d));
+      b.addEventListener('click', fn);
+      tools.append(b);
+    };
+    const swap = (j) => { [vids[i], vids[j]] = [vids[j], vids[i]]; dirty = true; renderVideoRows(); };
+    btn('Monter', ICON.up, () => swap(i - 1), i === 0);
+    btn('Descendre', ICON.down, () => swap(i + 1), i === vids.length - 1);
+    btn('Retirer', ICON.cross, () => { vids.splice(i, 1); dirty = true; renderVideoRows(); });
+    li.append(img, text, tools);
+    list.append(li);
+  });
+}
+$('videoAdd').addEventListener('submit', (e) => {
+  e.preventDefault();
+  fail('videoErr', '');
+  const id = youtubeId($('vUrl').value); const title = $('vTitle').value.trim();
+  if (!id) { fail('videoErr', 'Ce lien YouTube n’est pas reconnu. Copiez l’adresse de la vidéo depuis YouTube (bouton Partager).'); return; }
+  if (!title) { fail('videoErr', 'Donnez le titre du morceau.'); $('vTitle').focus(); return; }
+  if (vids.some((v) => v.id === id)) { fail('videoErr', 'Cette vidéo est déjà dans la liste.'); return; }
+  vids.unshift({ id, title, by: $('vBy').value.trim(), remote: true });
+  e.target.reset();
+  dirty = true;
+  renderVideoRows();
+  notice('Vidéo ajoutée en haut de la liste. Cliquez sur « Publier les vidéos » pour la mettre en ligne.');
+});
+$('videosSave').addEventListener('click', async () => {
+  fail('videosErr', '');
+  const ok = await saveSite((s) => { s.videos = vids.map((v) => ({ ...v })); }, 'Vidéos mises à jour', 'videosErr');
+  if (ok) { renderVideoRows(); notice(PUBLISHED, true); }
+});
+
 /* ───── Actualité et réglages ───── */
 function fillNews() {
   const n = site.news || {};
@@ -484,6 +537,11 @@ function fillNews() {
 }
 function fillSettings() {
   $('mail').value = (site.contact && site.contact.email) || '';
+  const d = site.display || {};
+  $('dNights').value = String(d.nights != null ? d.nights : 5);
+  $('dVideos').value = String(d.videos != null ? d.videos : 7);
+  if ($('dNights').selectedIndex < 0) $('dNights').value = '5';
+  if ($('dVideos').selectedIndex < 0) $('dVideos').value = '7';
   $('pUser').value = user;
 }
 async function saveSite(change, message, errId) {
@@ -507,6 +565,13 @@ $('newsForm').addEventListener('submit', async (e) => {
     };
   }, 'Actualité mise à jour', 'newsErr');
   if (ok) notice(PUBLISHED, true);
+});
+$('displayForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  fail('displayErr', '');
+  const nights = Number($('dNights').value); const videos = Number($('dVideos').value);
+  const ok = await saveSite((s) => { s.display = { ...(s.display || {}), nights, videos }; }, 'Affichage de la page d’accueil mis à jour', 'displayErr');
+  if (ok) { renderVideoRows(); notice(PUBLISHED, true); }
 });
 $('mailForm').addEventListener('submit', async (e) => {
   e.preventDefault();

@@ -110,7 +110,13 @@ body.menu-open .lang button[aria-pressed="true"] { background: var(--ink); color
 /* ───── Couverture ───── */
 .cover { position: relative; overflow: hidden; min-height: 100svh; display: grid; align-items: center;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); column-gap: var(--gap);
-  padding: 6rem var(--pad) 0; background: var(--blue) var(--grain); }
+  padding: 6rem var(--pad) 0;
+  /* Visuel d'ambiance (scène vide à minuit) : il se fond dans le bleu de couverture à gauche et en bas. */
+  background:
+    linear-gradient(to bottom, transparent 62%, var(--blue) 99%),
+    linear-gradient(to right, oklch(0.255 0.092 266 / 0.82) 0%, oklch(0.255 0.092 266 / 0.35) 46%, transparent 72%),
+    url("../../media/visuals/scene-minuit.jpg") 100% 40% / cover no-repeat,
+    var(--blue); }
 .cover-frame { position: absolute; inset: 0.85rem; border: 1px solid oklch(0.94 0.014 258 / 0.34); pointer-events: none; }
 .cover-frame::after { content: ""; position: absolute; inset: 5px; border: 1px solid oklch(0.94 0.014 258 / 0.16); }
 .cover-text { position: relative; z-index: 2; padding-bottom: clamp(3rem, 8vh, 6rem); }
@@ -128,7 +134,7 @@ body.menu-open .lang button[aria-pressed="true"] { background: var(--ink); color
 
 .pencil { position: absolute; overflow: visible; pointer-events: none; fill: none; stroke: currentColor; stroke-linecap: round; }
 .pencil path { vector-effect: non-scaling-stroke; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.pencil-ring { inset: -0.5em -0.95em -0.45em -0.95em; width: calc(100% + 1.9em); height: calc(100% + 0.95em); opacity: 0.85; }
+.pencil-ring { inset: -0.64em -1.3em -0.58em -1.3em; width: calc(100% + 2.6em); height: calc(100% + 1.22em); opacity: 0.85; }
 
 .cover-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: clamp(1.75rem, 3.4vw, 2.75rem); }
 .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 1.02rem 1.55rem; text-decoration: none;
@@ -276,6 +282,8 @@ body.menu-open .lang button[aria-pressed="true"] { background: var(--ink); color
 .foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 2rem; padding: 2.25rem var(--pad) 2.75rem;
   background: var(--night); color: var(--silver-dim); font-size: 0.92rem; }
 .foot-name { font: 800 1.2rem/1 var(--display); color: var(--silver); }
+.more { margin-top: clamp(2rem, 4.5vw, 3.75rem); }
+.foot-admin-2 { margin-left: 0 !important; }
 .foot-admin { margin-left: auto; font: 500 0.76rem/1 var(--text); letter-spacing: 0.15em; text-transform: uppercase; }
 
 /* ───── Lecteur plein écran ───── */
@@ -357,7 +365,11 @@ body.menu-open .lang button[aria-pressed="true"] { background: var(--ink); color
   .nights-head { align-items: start; gap: 1rem; }
 }
 @media (max-width: 48rem) {
-  .cover { grid-template-columns: minmax(0, 1fr); align-items: start; padding-top: 5.5rem; row-gap: 2.25rem; }
+  .cover { grid-template-columns: minmax(0, 1fr); align-items: start; padding-top: 5.5rem; row-gap: 2.25rem;
+    background:
+      linear-gradient(to bottom, var(--blue) 0%, var(--blue) 30%, oklch(0.255 0.092 266 / 0.6) 54%, oklch(0.255 0.092 266 / 0.4) 82%, var(--blue) 100%),
+      url("../../media/visuals/scene-minuit-m.jpg") 72% 100% / auto 70% no-repeat,
+      var(--blue); }
   .cover-text { padding-bottom: 0; }
   .cover-photo { justify-self: center; width: min(86%, 24rem); margin-bottom: -4rem; }
   .bar { gap: 0.6rem; }
